@@ -1,0 +1,45 @@
+openapi: 3.0.3
+info:
+  title: DRS S3 Ingest Backend Contract
+  version: 0.1.0
+paths:
+  /api/drs/s3/locations:
+    get:
+      summary: List S3 bucket/prefix locations authorized for the current user
+      responses:
+        '200':
+          description: Authorized S3 locations
+  /api/drs/s3/credentials:
+    post:
+      summary: Exchange a Storage Browser scope for temporary credentials
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                scope: {}
+                permission:
+                  type: string
+      responses:
+        '200':
+          description: Temporary credentials
+  /api/drs/objects/batch:
+    post:
+      summary: Create DRS records from local metadata or external S3 references
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [objects]
+              properties:
+                objects:
+                  type: array
+                  items:
+                    type: object
+      responses:
+        '200':
+          description: Created DRS records
